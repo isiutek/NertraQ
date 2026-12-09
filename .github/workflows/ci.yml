@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: netra_core (Dart)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/netra_core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - name: Format (laporan saja)
+        run: dart format --output=none --set-exit-if-changed . || echo "::warning::Ada berkas yang belum diformat; jalankan dart format ."
+      - run: dart analyze --fatal-warnings
+      - run: dart test --reporter expanded
+
+  app:
+    name: apps/netraq (Flutter)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/netraq
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+
+  android-build:
+    name: Build APK debug
+    needs: [core, app]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/netraq
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cek folder android
+        id: check
+        run: |
+          if [ -f android/app/build.gradle.kts ] || [ -f android/app/build.gradle ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Folder android belum ada; workflow Bootstrap Android akan membuatnya."
+          fi
+      - if: steps.check.outputs.present == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - if: steps.check.outputs.present == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - if: steps.check.outputs.present == 'true'
+        run: flutter pub get
+      - if: steps.check.outputs.present == 'true'
+        run: flutter build apk --debug
+      - if: steps.check.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: netraq-debug-apk
+          path: apps/netraq/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 14

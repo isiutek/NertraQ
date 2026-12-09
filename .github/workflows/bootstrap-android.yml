@@ -1,0 +1,49 @@
+name: Bootstrap Android
+
+# Membuat folder platform android/ dengan `flutter create` bila belum ada,
+# lalu meng-commit-nya ke cabang yang sama. Hanya berjalan sekali per cabang:
+# setelah folder ada, job berhenti tanpa perubahan.
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'apps/netraq/**'
+      - '.github/workflows/bootstrap-android.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/netraq
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cek folder android
+        id: check
+        run: |
+          if [ -d android ]; then
+            echo "missing=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.missing == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - if: steps.check.outputs.missing == 'true'
+        name: flutter create (android saja)
+        run: |
+          flutter create --platforms=android --org id.netraq --project-name netraq --no-pub .
+          flutter --version --machine > /tmp/flutter-version.json
+      - if: steps.check.outputs.missing == 'true'
+        name: Commit folder android
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android .metadata
+          git commit -m "Bootstrap folder android via flutter create" -m "Dibuat otomatis oleh workflow Bootstrap Android."
+          git push
