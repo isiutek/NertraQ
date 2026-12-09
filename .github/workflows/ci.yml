@@ -20,7 +20,7 @@ jobs:
       run:
         working-directory: packages/netra_core
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dart-lang/setup-dart@v1
         with:
           sdk: stable
@@ -37,7 +37,7 @@ jobs:
       run:
         working-directory: apps/netraq
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -55,7 +55,7 @@ jobs:
       run:
         working-directory: apps/netraq
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Cek folder android
         id: check
         run: |
@@ -66,7 +66,7 @@ jobs:
             echo "::notice::Folder android belum ada; workflow Bootstrap Android akan membuatnya."
           fi
       - if: steps.check.outputs.present == 'true'
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -80,7 +80,7 @@ jobs:
       - if: steps.check.outputs.present == 'true'
         run: flutter build apk --debug
       - if: steps.check.outputs.present == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: netraq-debug-apk
           path: apps/netraq/build/app/outputs/flutter-apk/app-debug.apk

@@ -1,0 +1,39 @@
+name: Format otomatis
+
+# Menjalankan `dart format` di cabang selain main dan meng-commit hasilnya,
+# agar gaya kode selalu seragam tanpa harus diingat kontributor.
+
+on:
+  push:
+    branches-ignore: [main]
+    paths:
+      - '**.dart'
+      - '.github/workflows/autoformat.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Resolve paket (agar versi bahasa terbaca)
+        run: |
+          (cd packages/netra_core && dart pub get)
+          (cd apps/netraq && flutter pub get)
+      - run: dart format packages/netra_core apps/netraq
+      - name: Commit bila ada perubahan
+        run: |
+          if git diff --quiet; then
+            echo "Semua berkas sudah rapi."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Format otomatis dengan dart format"
+          git push
