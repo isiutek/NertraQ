@@ -15,8 +15,10 @@ class ServerListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final problems = servers.where((s) => s.health != ServerHealth.healthy).length;
-    final notQuantum = servers.where((s) => !s.qScore.connectionPostQuantum).length;
+    final problems =
+        servers.where((s) => s.health != ServerHealth.healthy).length;
+    final notQuantum =
+        servers.where((s) => !s.qScore.connectionPostQuantum).length;
 
     final groups = <String, List<ServerSummary>>{};
     for (final s in servers) {
@@ -38,7 +40,8 @@ class ServerListScreen extends StatelessWidget {
           ),
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(NetraSpace.lg, 0, NetraSpace.lg, NetraSpace.lg),
+              padding: const EdgeInsets.fromLTRB(
+                  NetraSpace.lg, 0, NetraSpace.lg, NetraSpace.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -51,7 +54,8 @@ class ServerListScreen extends StatelessWidget {
                   if (notQuantum > 0)
                     Text(
                       '$notQuantum server belum memakai koneksi tahan-kuantum',
-                      style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                      style: theme.textTheme.bodySmall
+                          ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                     ),
                   const SizedBox(height: NetraSpace.sm),
                   const _DemoBanner(),
@@ -62,7 +66,8 @@ class ServerListScreen extends StatelessWidget {
           for (final entry in groups.entries) ...[
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(NetraSpace.lg, NetraSpace.sm, NetraSpace.lg, NetraSpace.sm),
+                padding: const EdgeInsets.fromLTRB(
+                    NetraSpace.lg, NetraSpace.sm, NetraSpace.lg, NetraSpace.sm),
                 child: Text(
                   entry.key.toUpperCase(),
                   style: theme.textTheme.labelSmall?.copyWith(
@@ -76,7 +81,8 @@ class ServerListScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: NetraSpace.lg),
               sliver: SliverList.separated(
                 itemCount: entry.value.length,
-                separatorBuilder: (_, __) => const SizedBox(height: NetraSpace.md),
+                separatorBuilder: (_, __) =>
+                    const SizedBox(height: NetraSpace.md),
                 itemBuilder: (context, i) {
                   final server = entry.value[i];
                   return ServerCard(
@@ -106,7 +112,8 @@ class _DemoBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: NetraSpace.md, vertical: NetraSpace.sm),
+      padding: const EdgeInsets.symmetric(
+          horizontal: NetraSpace.md, vertical: NetraSpace.sm),
       decoration: BoxDecoration(
         color: scheme.primary.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(NetraRadius.control),

@@ -120,8 +120,5 @@ List<String> parseSshdKexAlgorithms(String sshdTOutput) {
 }
 
 /// Membaca daftar dari keluaran `ssh -Q kex` (satu algoritma per baris).
-List<String> parseKexList(String output) => output
-    .split('\n')
-    .map((s) => s.trim())
-    .where((s) => s.isNotEmpty)
-    .toList();
+List<String> parseKexList(String output) =>
+    output.split('\n').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();

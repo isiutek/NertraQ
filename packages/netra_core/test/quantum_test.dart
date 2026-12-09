@@ -6,7 +6,8 @@ void main() {
     test('membaca banner dan ssh -V', () {
       expect(OpenSshVersion.tryParse('SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13'),
           const OpenSshVersion(9, 6, 1));
-      expect(OpenSshVersion.tryParse('OpenSSH_10.0p2, OpenSSL 3.5.0 8 Apr 2025'),
+      expect(
+          OpenSshVersion.tryParse('OpenSSH_10.0p2, OpenSSL 3.5.0 8 Apr 2025'),
           const OpenSshVersion(10, 0, 2));
       expect(OpenSshVersion.tryParse('SSH-2.0-dropbear_2022.83'), isNull);
     });
@@ -29,7 +30,8 @@ void main() {
   group('kex', () {
     test('klasifikasi', () {
       expect(classifyKex('mlkem768x25519-sha256'), KexKind.postQuantumHybrid);
-      expect(classifyKex('sntrup761x25519-sha512@openssh.com'), KexKind.postQuantumHybrid);
+      expect(classifyKex('sntrup761x25519-sha512@openssh.com'),
+          KexKind.postQuantumHybrid);
       expect(classifyKex('curve25519-sha256'), KexKind.classical);
       expect(classifyKex('diffie-hellman-group14-sha1'), KexKind.legacyWeak);
       expect(classifyKex('buatan-sendiri'), KexKind.unknown);
@@ -37,11 +39,13 @@ void main() {
 
     test('negosiasi mengikuti urutan klien', () {
       expect(
-        negotiateKex(defaultClientKex, ['curve25519-sha256', 'sntrup761x25519-sha512@openssh.com']),
+        negotiateKex(defaultClientKex,
+            ['curve25519-sha256', 'sntrup761x25519-sha512@openssh.com']),
         'sntrup761x25519-sha512@openssh.com',
       );
       expect(negotiateKex(strictClientKex, ['curve25519-sha256']), isNull);
-      expect(defaultClientKex.any((k) => classifyKex(k) == KexKind.legacyWeak), isFalse);
+      expect(defaultClientKex.any((k) => classifyKex(k) == KexKind.legacyWeak),
+          isFalse);
     });
 
     test('rekomendasi sshd_config sesuai versi', () {
@@ -52,14 +56,17 @@ void main() {
       );
       expect(recommendedServerKex(const OpenSshVersion(9, 0)).first,
           'sntrup761x25519-sha512@openssh.com');
-      expect(recommendedServerKex(const OpenSshVersion(8, 2)).first, 'curve25519-sha256');
+      expect(recommendedServerKex(const OpenSshVersion(8, 2)).first,
+          'curve25519-sha256');
     });
 
     test('membaca sshd -T dan ssh -Q kex', () {
-      const sshdT = 'port 22\nkexalgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256\n';
+      const sshdT =
+          'port 22\nkexalgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256\n';
       expect(parseSshdKexAlgorithms(sshdT),
           ['sntrup761x25519-sha512@openssh.com', 'curve25519-sha256']);
-      expect(parseKexList('mlkem768x25519-sha256\n\ncurve25519-sha256\n'), hasLength(2));
+      expect(parseKexList('mlkem768x25519-sha256\n\ncurve25519-sha256\n'),
+          hasLength(2));
     });
   });
 

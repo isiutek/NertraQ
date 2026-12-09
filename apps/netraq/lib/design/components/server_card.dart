@@ -41,10 +41,13 @@ class ServerCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(server.name, style: theme.textTheme.titleMedium, overflow: TextOverflow.ellipsis),
+                        Text(server.name,
+                            style: theme.textTheme.titleMedium,
+                            overflow: TextOverflow.ellipsis),
                         Text(
                           '${server.host} · ${health.label}',
-                          style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                          style: theme.textTheme.bodySmall
+                              ?.copyWith(color: scheme.onSurfaceVariant),
                           overflow: TextOverflow.ellipsis,
                         ),
                       ],
@@ -57,11 +60,17 @@ class ServerCard extends StatelessWidget {
               const SizedBox(height: NetraSpace.lg),
               Row(
                 children: [
-                  Expanded(child: MetricBar(label: 'CPU', percent: server.cpuPercent)),
+                  Expanded(
+                      child:
+                          MetricBar(label: 'CPU', percent: server.cpuPercent)),
                   const SizedBox(width: NetraSpace.md),
-                  Expanded(child: MetricBar(label: 'RAM', percent: server.memoryPercent)),
+                  Expanded(
+                      child: MetricBar(
+                          label: 'RAM', percent: server.memoryPercent)),
                   const SizedBox(width: NetraSpace.md),
-                  Expanded(child: MetricBar(label: 'Disk', percent: server.diskPercent)),
+                  Expanded(
+                      child: MetricBar(
+                          label: 'Disk', percent: server.diskPercent)),
                 ],
               ),
               if (server.alerts.isNotEmpty) ...[
@@ -69,9 +78,12 @@ class ServerCard extends StatelessWidget {
                 for (final alert in server.alerts)
                   Row(
                     children: [
-                      Icon(Icons.warning_amber_rounded, size: 16, color: NetraStatusColors.of(context).warning),
+                      Icon(Icons.warning_amber_rounded,
+                          size: 16,
+                          color: NetraStatusColors.of(context).warning),
                       const SizedBox(width: NetraSpace.xs),
-                      Expanded(child: Text(alert, style: theme.textTheme.bodySmall)),
+                      Expanded(
+                          child: Text(alert, style: theme.textTheme.bodySmall)),
                     ],
                   ),
               ],

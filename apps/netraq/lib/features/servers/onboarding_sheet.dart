@@ -17,17 +17,20 @@ class _OnboardingSteps extends StatelessWidget {
     (
       icon: Icons.dns_outlined,
       title: 'Tambah server',
-      body: 'Masukkan host, port, dan nama pengguna. Password hanya dipakai sekali.',
+      body:
+          'Masukkan host, port, dan nama pengguna. Password hanya dipakai sekali.',
     ),
     (
       icon: Icons.fingerprint,
       title: 'Verifikasi kunci host',
-      body: 'Cocokkan sidik jari server untuk mencegah serangan man-in-the-middle.',
+      body:
+          'Cocokkan sidik jari server untuk mencegah serangan man-in-the-middle.',
     ),
     (
       icon: Icons.key_outlined,
       title: 'Pasang kunci perangkat',
-      body: 'NetraQ membuat kunci di chip keamanan ponsel, lalu menawarkan menonaktifkan login password.',
+      body:
+          'NetraQ membuat kunci di chip keamanan ponsel, lalu menawarkan menonaktifkan login password.',
     ),
   ];
 
@@ -36,7 +39,8 @@ class _OnboardingSteps extends StatelessWidget {
     final theme = Theme.of(context);
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(NetraSpace.xl, 0, NetraSpace.xl, NetraSpace.xl),
+        padding: const EdgeInsets.fromLTRB(
+            NetraSpace.xl, 0, NetraSpace.xl, NetraSpace.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,10 +55,13 @@ class _OnboardingSteps extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 16,
-                      backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.14),
+                      backgroundColor:
+                          theme.colorScheme.primary.withValues(alpha: 0.14),
                       child: Text(
                         '${i + 1}',
-                        style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w700),
+                        style: TextStyle(
+                            color: theme.colorScheme.primary,
+                            fontWeight: FontWeight.w700),
                       ),
                     ),
                     const SizedBox(width: NetraSpace.md),
@@ -66,11 +73,13 @@ class _OnboardingSteps extends StatelessWidget {
                             children: [
                               Icon(_steps[i].icon, size: 18),
                               const SizedBox(width: NetraSpace.xs),
-                              Text(_steps[i].title, style: theme.textTheme.titleSmall),
+                              Text(_steps[i].title,
+                                  style: theme.textTheme.titleSmall),
                             ],
                           ),
                           const SizedBox(height: 2),
-                          Text(_steps[i].body, style: theme.textTheme.bodySmall),
+                          Text(_steps[i].body,
+                              style: theme.textTheme.bodySmall),
                         ],
                       ),
                     ),

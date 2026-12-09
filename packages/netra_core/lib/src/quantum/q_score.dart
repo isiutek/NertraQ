@@ -129,7 +129,8 @@ QScore evaluateQReadiness(
     findings.add(const QFinding(
       severity: QSeverity.info,
       title: 'Koneksi tahan-kuantum memakai sntrup761',
-      recommendation: 'Perbarui OpenSSH ke 9.9 atau lebih baru agar memakai ML-KEM, '
+      recommendation:
+          'Perbarui OpenSSH ke 9.9 atau lebih baru agar memakai ML-KEM, '
           'algoritma standar NIST (FIPS 203).',
       pointsLost: 10,
     ));
@@ -150,7 +151,8 @@ QScore evaluateQReadiness(
     findings.add(const QFinding(
       severity: QSeverity.warning,
       title: 'Versi OpenSSH server tidak terdeteksi',
-      recommendation: 'Pastikan server memakai OpenSSH dan banner versinya terbaca.',
+      recommendation:
+          'Pastikan server memakai OpenSSH dan banner versinya terbaca.',
       pointsLost: QWeights.openSshVersion,
     ));
   } else if (version.mlkemIsDefault) {
@@ -160,7 +162,8 @@ QScore evaluateQReadiness(
     findings.add(QFinding(
       severity: QSeverity.info,
       title: '$version belum menjadikan ML-KEM default',
-      recommendation: 'OpenSSH 10.0 ke atas memakai mlkem768x25519-sha256 secara default.',
+      recommendation:
+          'OpenSSH 10.0 ke atas memakai mlkem768x25519-sha256 secara default.',
       pointsLost: 5,
     ));
   } else {
@@ -196,7 +199,8 @@ QScore evaluateQReadiness(
       severity: QSeverity.warning,
       title: 'Kunci host lemah: '
           '${weakKeys.map((k) => '${k.type}${k.bits != null ? '-${k.bits}' : ''}').join(', ')}',
-      recommendation: 'Gunakan kunci host Ed25519 dan hapus kunci RSA di bawah 3072 bit atau DSA.',
+      recommendation:
+          'Gunakan kunci host Ed25519 dan hapus kunci RSA di bawah 3072 bit atau DSA.',
       pointsLost: QWeights.hostKeys,
     ));
   }
@@ -204,7 +208,8 @@ QScore evaluateQReadiness(
     findings.add(const QFinding(
       severity: QSeverity.info,
       title: 'Tanda tangan kunci host masih algoritma klasik',
-      recommendation: 'Belum ada standar tanda tangan pasca-kuantum yang didukung OpenSSH. '
+      recommendation:
+          'Belum ada standar tanda tangan pasca-kuantum yang didukung OpenSSH. '
           'NetraQ akan menawarkan migrasi ke ML-DSA begitu tersedia.',
     ));
   }
@@ -214,7 +219,8 @@ QScore evaluateQReadiness(
   if (domains.isEmpty) {
     score += QWeights.tls;
   } else {
-    final notReady = domains.entries.where((e) => !e.value).map((e) => e.key).toList();
+    final notReady =
+        domains.entries.where((e) => !e.value).map((e) => e.key).toList();
     final ready = domains.length - notReady.length;
     final earned = (QWeights.tls * ready / domains.length).round();
     score += earned;

@@ -17,8 +17,10 @@ abstract final class NetraColors {
   static const stone900 = Color(0xFF1C1917);
   static const stone950 = Color(0xFF0C0A09);
 
-  static const accentLight = Color(0xFF0F766E); // teal-700, kontras AA di latar terang
-  static const accentDark = Color(0xFF2DD4BF); // teal-400, kontras AA di latar gelap
+  static const accentLight =
+      Color(0xFF0F766E); // teal-700, kontras AA di latar terang
+  static const accentDark =
+      Color(0xFF2DD4BF); // teal-400, kontras AA di latar gelap
 
   static const goodLight = Color(0xFF15803D);
   static const goodDark = Color(0xFF4ADE80);

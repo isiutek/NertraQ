@@ -46,7 +46,9 @@ MemoryInfo? parseMemInfo(String text) {
   final total = values['MemTotal'];
   if (total == null) return null;
   final available = values['MemAvailable'] ??
-      (values['MemFree'] ?? 0) + (values['Buffers'] ?? 0) + (values['Cached'] ?? 0);
+      (values['MemFree'] ?? 0) +
+          (values['Buffers'] ?? 0) +
+          (values['Cached'] ?? 0);
   return MemoryInfo(
     totalKb: total,
     availableKb: available,
@@ -136,7 +138,8 @@ class DiskUsage {
   }
 
   /// Sistem berkas virtual yang biasanya tidak perlu ditampilkan.
-  bool get isPseudo => const {
+  bool get isPseudo =>
+      const {
         'tmpfs',
         'devtmpfs',
         'overlay',

@@ -59,7 +59,8 @@ abstract final class NetraTheme {
     final text = base.textTheme;
     return base.copyWith(
       textTheme: text.copyWith(
-        headlineMedium: text.headlineMedium?.copyWith(fontWeight: FontWeight.w600, letterSpacing: -0.5),
+        headlineMedium: text.headlineMedium
+            ?.copyWith(fontWeight: FontWeight.w600, letterSpacing: -0.5),
         titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w600),
         titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         labelSmall: text.labelSmall?.copyWith(letterSpacing: 0.2),
@@ -79,17 +80,20 @@ abstract final class NetraTheme {
         elevation: 0,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       ),
-      dividerTheme: DividerThemeData(color: scheme.outlineVariant, thickness: 1, space: 1),
+      dividerTheme: DividerThemeData(
+          color: scheme.outlineVariant, thickness: 1, space: 1),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: scheme.primary,
         foregroundColor: scheme.onPrimary,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NetraRadius.card)),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(NetraRadius.card)),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(48, 48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(NetraRadius.control)),
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(NetraRadius.control)),
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(

@@ -96,7 +96,8 @@ void main() {
   });
 
   test('segmen berantai mengambil risiko tertinggi', () {
-    final d = eval('df -h && sudo systemctl restart nginx && rm -rf /var/cache/app');
+    final d =
+        eval('df -h && sudo systemctl restart nginx && rm -rf /var/cache/app');
     expect(d.level, RiskLevel.high);
     expect(d.findings.length, greaterThanOrEqualTo(2));
   });

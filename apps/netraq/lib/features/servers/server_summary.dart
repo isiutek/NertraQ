@@ -40,7 +40,8 @@ class ServerSummary {
   /// Ambang yang sama dengan pengaturan alert default.
   ServerHealth get health {
     if (!online) return ServerHealth.offline;
-    final worst = [cpuPercent, memoryPercent, diskPercent].reduce((a, b) => a > b ? a : b);
+    final worst = [cpuPercent, memoryPercent, diskPercent]
+        .reduce((a, b) => a > b ? a : b);
     if (worst >= 95) return ServerHealth.critical;
     if (worst >= 85 || alerts.isNotEmpty) return ServerHealth.warning;
     return ServerHealth.healthy;
@@ -60,7 +61,11 @@ List<ServerSummary> demoServers() => [
         diskPercent: 48,
         qScore: evaluateQReadiness(const QProbe(
           serverVersion: OpenSshVersion(10, 0, 1),
-          serverKex: ['mlkem768x25519-sha256', 'sntrup761x25519-sha512', 'curve25519-sha256'],
+          serverKex: [
+            'mlkem768x25519-sha256',
+            'sntrup761x25519-sha512',
+            'curve25519-sha256'
+          ],
           hostKeys: [HostKeyInfo('ED25519', 256)],
           domainTlsPostQuantum: {'toko.contoh.id': true},
         )),
@@ -76,7 +81,10 @@ List<ServerSummary> demoServers() => [
         alerts: const ['Memori di atas 85% selama 10 menit'],
         qScore: evaluateQReadiness(const QProbe(
           serverVersion: OpenSshVersion(8, 9, 1),
-          serverKex: ['sntrup761x25519-sha512@openssh.com', 'curve25519-sha256'],
+          serverKex: [
+            'sntrup761x25519-sha512@openssh.com',
+            'curve25519-sha256'
+          ],
           hostKeys: [HostKeyInfo('ED25519', 256), HostKeyInfo('RSA', 3072)],
         )),
       ),

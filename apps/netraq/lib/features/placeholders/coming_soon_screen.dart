@@ -28,7 +28,9 @@ class ComingSoonScreen extends StatelessWidget {
             children: [
               Icon(icon, size: 48, color: theme.colorScheme.onSurfaceVariant),
               const SizedBox(height: NetraSpace.lg),
-              Text(description, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+              Text(description,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium),
             ],
           ),
         ),

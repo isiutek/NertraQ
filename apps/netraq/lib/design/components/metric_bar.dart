@@ -36,7 +36,9 @@ class MetricBar extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(label, style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              Text(label,
+                  style: theme.textTheme.labelSmall
+                      ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
               const Spacer(),
               Text(
                 '${percent.round()}%',

@@ -30,7 +30,8 @@ void main() {
   });
 
   test('parseMemInfo tanpa MemAvailable (kernel lama)', () {
-    final m = parseMemInfo('MemTotal: 1000 kB\nMemFree: 100 kB\nBuffers: 100 kB\nCached: 300 kB\n')!;
+    final m = parseMemInfo(
+        'MemTotal: 1000 kB\nMemFree: 100 kB\nBuffers: 100 kB\nCached: 300 kB\n')!;
     expect(m.availableKb, 500);
   });
 
@@ -50,7 +51,8 @@ void main() {
     final l = parseLoadAvg('0.52 0.58 0.59 1/387 12345\n')!;
     expect(l.one, 0.52);
     expect(l.fifteen, 0.59);
-    expect(parseUptime('3600.50 100.00'), const Duration(seconds: 3600, milliseconds: 500));
+    expect(parseUptime('3600.50 100.00'),
+        const Duration(seconds: 3600, milliseconds: 500));
     expect(parseLoadAvg(''), isNull);
     expect(parseUptime(''), isNull);
   });
@@ -59,7 +61,8 @@ void main() {
     final disks = parseDfPosix(_df);
     expect(disks, hasLength(4));
     expect(disks[2].mountPoint, '/mnt/data cadangan');
-    expect(disks.where((d) => !d.isPseudo).map((d) => d.mountPoint), ['/', '/mnt/data cadangan']);
+    expect(disks.where((d) => !d.isPseudo).map((d) => d.mountPoint),
+        ['/', '/mnt/data cadangan']);
     expect(disks[1].usedPercent, closeTo(80, 0.001));
   });
 

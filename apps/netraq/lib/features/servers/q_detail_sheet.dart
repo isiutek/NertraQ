@@ -14,7 +14,8 @@ Future<void> showQDetailSheet(BuildContext context, ServerSummary server) {
       expand: false,
       initialChildSize: 0.6,
       maxChildSize: 0.92,
-      builder: (context, controller) => _QDetail(server: server, controller: controller),
+      builder: (context, controller) =>
+          _QDetail(server: server, controller: controller),
     ),
   );
 }
@@ -33,20 +34,26 @@ class _QDetail extends StatelessWidget {
 
     return ListView(
       controller: controller,
-      padding: const EdgeInsets.fromLTRB(NetraSpace.xl, 0, NetraSpace.xl, NetraSpace.xxl),
+      padding: const EdgeInsets.fromLTRB(
+          NetraSpace.xl, 0, NetraSpace.xl, NetraSpace.xxl),
       children: [
         Row(
           children: [
-            Expanded(child: Text('Kesiapan kuantum', style: theme.textTheme.titleLarge)),
+            Expanded(
+                child: Text('Kesiapan kuantum',
+                    style: theme.textTheme.titleLarge)),
             QBadge(score: q),
           ],
         ),
         const SizedBox(height: NetraSpace.xs),
-        Text(server.name, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        Text(server.name,
+            style: theme.textTheme.bodyMedium
+                ?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         const SizedBox(height: NetraSpace.xl),
         Text(
           '${q.score}',
-          style: theme.textTheme.displayMedium?.copyWith(fontWeight: FontWeight.w700, fontFeatures: metricFigures),
+          style: theme.textTheme.displayMedium?.copyWith(
+              fontWeight: FontWeight.w700, fontFeatures: metricFigures),
         ),
         Text(q.grade.label, style: theme.textTheme.titleMedium),
         const SizedBox(height: NetraSpace.sm),
@@ -79,7 +86,9 @@ class _QDetail extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(f.title, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+                    Text(f.title,
+                        style: theme.textTheme.bodyMedium
+                            ?.copyWith(fontWeight: FontWeight.w600)),
                     const SizedBox(height: 2),
                     Text(f.recommendation, style: theme.textTheme.bodySmall),
                   ],
@@ -100,7 +109,8 @@ class _QDetail extends StatelessWidget {
         Text(
           'Algoritma kunci publik klasik dinyatakan usang oleh NIST setelah 2030 '
           '(${timeUntilDeprecation(DateTime.now()).inDays} hari lagi).',
-          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          style: theme.textTheme.bodySmall
+              ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
         ),
       ],
     );
