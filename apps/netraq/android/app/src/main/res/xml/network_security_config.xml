@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Lalu lintas tanpa enkripsi ditolak di semua tujuan, kecuali loopback untuk
+  tunnel SSH lokal (misalnya API asisten AI yang di-forward ke 127.0.0.1).
+  Hanya sertifikat sistem yang dipercaya; CA tambahan dari pengguna tidak.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>
